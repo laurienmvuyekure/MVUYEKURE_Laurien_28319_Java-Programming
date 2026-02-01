@@ -1,0 +1,53 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package entryproject;
+
+/**
+ *
+ * @author user
+ */
+abstract class Treatment {
+    protected String name;
+
+    public Treatment(String name) {
+        this.name = name;
+    }
+
+    public abstract double getCost();
+}
+
+class Surgery extends Treatment {
+    public Surgery() {
+        super("Surgery");
+    }
+
+    @Override
+    public double getCost() {
+        return 500.0;
+    }
+}
+
+class Consultation extends Treatment {
+    public Consultation() {
+        super("Consultation");
+    }
+
+    @Override
+    public double getCost() {
+        return 50.0;
+    }
+}
+
+public class HospitalApp {
+    public static void main(String[] args) {
+        Treatment t1 = new Surgery();
+        Treatment t2 = new Consultation();
+
+        System.out.println("Surgery Cost= "+t1.getCost()+"USD");
+        System.out.println("Consultation Cost= "+t2.getCost()+"USD");
+        
+    }
+}
